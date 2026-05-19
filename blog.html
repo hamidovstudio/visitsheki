@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Blog — Sheki Digital</title>
+    <meta name="description" content="Şəki haqqında ən son səyahət məqalələri, qastronomiya sirləri və tarixi araşdırmalar.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .filter-wrapper { display: flex; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
+        .filter-btn { background: var(--surface-dark); border: 1px solid var(--border-glass); padding: 12px 24px; border-radius: 30px; color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; transition: var(--transition-smooth); }
+        .filter-btn.active, .filter-btn:hover { background: var(--sheki-red); border-color: var(--sheki-red); }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <span class="logo-accent">Sheki</span>Digital
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" data-key="navHome">Ana Səhifə</a>
+            <a href="tours.html" data-key="navTours">Turlar</a>
+            <a href="hotels.html" data-key="navHotels">Otellər</a>
+            <a href="rent-homes.html" data-key="navHomes">Günlük Evlər</a>
+            <a href="restaurants.html" data-key="navRestaurants">Restoranlar</a>
+            <a href="crafts-shop.html" data-key="navShop">Mağaza</a>
+            <a href="entertainment.html" data-key="navEnt">Əyləncə</a>
+            <a href="blog.html" class="active" data-key="navBlog">Bloq</a>
+        </nav>
+        <div class="header-right">
+            <div class="language-selector">
+                <button class="lang-btn" onclick="changeLanguage('az')" id="btn-lang-az">AZ</button>
+                <button class="lang-btn" onclick="changeLanguage('en')" id="btn-lang-en">EN</button>
+            </div>
+            <button class="mobile-menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-nav-overlay" id="mobileMenu">
+        <button class="close-mobile-menu" id="menuClose"><i class="fa-solid fa-xmark"></i></button>
+        <nav class="mobile-nav-links">
+            <a href="index.html" data-key="navHome">Ana Səhifə</a>
+            <a href="tours.html" data-key="navTours">Turlar</a>
+            <a href="hotels.html" data-key="navHotels">Otellər</a>
+            <a href="rent-homes.html" data-key="navHomes">Günlük Evlər</a>
+            <a href="restaurants.html" data-key="navRestaurants">Restoranlar</a>
+            <a href="crafts-shop.html" data-key="navShop">Mağaza</a>
+            <a href="entertainment.html" data-key="navEnt">Əyləncə</a>
+            <a href="blog.html" class="active" data-key="navBlog">Bloq</a>
+        </nav>
+    </div>
+
+    <main class="showcase-container" style="margin-top: 140px; min-height: 60vh;">
+        <div class="section-header">
+            <h2 id="page-title">Rəqəmsal Səyahət Bloqu</h2>
+            <div class="header-line"></div>
+        </div>
+
+        <div class="filter-wrapper">
+            <button class="filter-btn active" onclick="filterCategory('all')" id="cat-all" data-az="Hamısı" data-en="All">Hamısı</button>
+            <button class="filter-btn" onclick="filterCategory('gastronomy')" id="cat-gastronomy" data-az="Qastronomiya" data-en="Gastronomy">Qastronomiya</button>
+            <button class="filter-btn" onclick="filterCategory('history')" id="cat-history" data-az="Tarix & Memarlıq" data-en="History & Architecture">Tarix & Memarlıq</button>
+        </div>
+
+        <div id="blog-grid" class="dynamic-grid"></div>
+    </main>
+
+    <div id="global-footer-mount"></div>
+
+    <script src="app.js"></script>
+    <script>
+        let currentCategory = "all";
+        let allPosts = [];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            fetch('./db/blog.json')
+                .then(res => res.json())
+                .then(data => {
+                    allPosts = data;
+                    renderArticles();
+                });
+        });
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById(`cat-${cat}`).classList.add("active");
+            renderArticles();
+        }
+
+        function renderArticles() {
+            const grid = document.getElementById("blog-grid");
+            grid.innerHTML = "";
+            
+            document.getElementById("page-title").innerText = activeLang === "az" ? "Rəqəmsal Səyahət Bloqu" : "Digital Travel Blog";
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.innerText = btn.getAttribute(`data-${activeLang}`);
+            });
+
+            const filtered = allPosts.filter(p => currentCategory === "all" || p.category_id === currentCategory);
+
+            filtered.forEach(post => {
+                const localData = post[activeLang];
+                const badge = activeLang === "az" ? post.badge_az : post.badge_en;
+                const readTime = activeLang === "az" ? post.read_time_az : post.read_time_en;
+
+                const card = `
+                    <article class="premium-card">
+                        <div class="card-img-wrapper">
+                            <img src="${post.image}" alt="${localData.title}">
+                            <span class="card-badge">${badge}</span>
+                        </div>
+                        <div class="card-info">
+                            <span style="font-size:12px; color:var(--text-gray); font-weight:600;"><i class="fa-regular fa-clock"></i> ${readTime} | <time datetime="${post.date}">${post.date}</time></span>
+                            <h3 style="margin-top:6px; font-size:19px; line-height:1.3;">${localData.title}</h3>
+                            <p>${localData.subtitle}</p>
+                            <div class="card-footer" style="padding-top:14px;">
+                                <span style="font-size:13px; font-weight:600; color:var(--sheki-gold);"><i class="fa-solid fa-pen-nib"></i> ${localData.author}</span>
+                                <a href="blog-detail.html?id=${post.id}&lang=${activeLang}" class="btn-card-action">
+                                    ${activeLang === 'az' ? 'Oxu' : 'Read'} <i class="fa-solid fa-book-open"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+                grid.insertAdjacentHTML('beforeend', card);
+            });
+        }
+    </script>
+</body>
+</html>

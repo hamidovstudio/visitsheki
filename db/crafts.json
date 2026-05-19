@@ -1,0 +1,56 @@
+[
+  {
+    "id": "craft_sebeke_mini",
+    "artisan_whatsapp": "994551112233",
+    "price_az": "150 AZN",
+    "price_en": "150 AZN",
+    "badge_az": "100% Əl İşidir",
+    "badge_en": "100% Handmade",
+    "image": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800",
+    "images": [
+      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600",
+      "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=600",
+      "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=600"
+    ],
+    "az": {
+      "title": "Ceviz Ağacından Mini Şəbəkə Suveniri",
+      "desc": "Usta fəaliyyəti ilə sənətkarlıq emalatxanasında hazırlanan, mismar və yapışqan istifadə edilmədən qoz ağacı və rəngli vitraj şüşələrlə qurulmuş orijinal Şəki şəbəkə sənəti nümunəsi.",
+      "artisan_name": "Tofiq usta (Şəbəkə Sənətkarı)",
+      "specs": ["Material: Qoz ağacı", "Şüşə: Orijinal Vitraj", "Ölçü: 20x20 cm", "Hazırlanma müddəti: 5 gün"]
+    },
+    "en": {
+      "title": "Walnut Wood Mini Shebeke Souvenir",
+      "desc": "An authentic piece of Sheki Shebeke art, handcrafted in the artisan's workshop using walnut wood and colored stained glass without a single nail or drop of glue.",
+      "artisan_name": "Master Tofiq (Shebeke Artisan)",
+      "specs": ["Material: Walnut Wood", "Glass: Authentic Stained Glass", "Size: 20x20 cm", "Crafting Time: 5 days"]
+    }
+  },
+  {
+    "id": "craft_sheki_silk",
+    "artisan_whatsapp": "994774445566",
+    "price_az": "85 AZN",
+    "price_en": "85 AZN",
+    "badge_az": "Təbii İpək",
+    "badge_en": "Natural Silk",
+    "image": "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?w=800",
+    "images": [
+      "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?w=600",
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600",
+      "https://images.unsplash.com/photo-1528459199849-bbd1ba958df3?w=600",
+      "https://images.unsplash.com/photo-1543087903-1ac2ec7aa8c5?w=600"
+    ],
+    "az": {
+      "title": "Əl Boyaması Milli Şəki İpək Şalı (Kəlağayı)",
+      "desc": "Şəkinin məşhur təbii ipəyindən toxunmuş, üzərində milli nəbatat və buta naxışları olan, köhnə üsullarla əllə boyanmış premium şal.",
+      "artisan_name": "Gülşən xanım (İpək Ustası)",
+      "specs": ["Material: 100% Təbii İpək", "Boyaq: Təbii bitki mənşəli", "Ölçü: 110x110 cm", "Naxış: Əl işi Buta"]
+    },
+    "en": {
+      "title": "Hand-Painted National Sheki Silk Scarf",
+      "desc": "A premium scarf woven from Sheki's famous natural silk, hand-painted using ancient techniques with national botanical and 'Buta' patterns.",
+      "artisan_name": "Artisan Gulshan (Silk Master)",
+      "specs": ["Material: 100% Natural Silk", "Dye: Organic plant-based", "Size: 110x110 cm", "Pattern: Hand-stamped Buta"]
+    }
+  }
+]

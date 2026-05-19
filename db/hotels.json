@@ -1,0 +1,56 @@
+[
+  {
+    "id": "hotel_marxal",
+    "price_az": "140 AZN",
+    "price_en": "140 AZN",
+    "badge_az": "5 Ulduz / Premium Kompleks",
+    "badge_en": "5 Stars / Premium Complex",
+    "rating": "9.6",
+    "review_count_az": "452 rəy",
+    "review_count_en": "452 reviews",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800",
+    "images": [
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600",
+      "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600",
+      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600",
+      "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=600"
+    ],
+    "travelpayouts_iframe_link": "https://tp.media/whitelabel/v2/search_form?search_host=search.hotellook.com&hotel_id=385412&marker=YOUR_MARKER_ID&show_wls=false&color_button=%23c0392b",
+    "az": {
+      "title": "Marxal Resort & Spa",
+      "desc": "Dağların qoynunda lüks istirahət, möhtəşəm spa mərkəzi və beş ulduzlu komfort dünyası Şəkidə sizi gözləyir. Şəki Xan Sarayına sadəcə 10 dəqiqəlik məsafədə yerləşən bu kompleks müasir lüksü təbiətlə birləşdirir.",
+      "room_types": [
+        {"name": "Standart İki Nəfərlik Otaq", "price": "140 AZN / gecə", "desc": "Dağ mənzərəli eyvan, king-size yataq, tam təchizat."},
+        {"name": "Premium Ailə Süiti", "price": "220 AZN / gecə", "desc": "2 yataq otağı, geniş qonaq sahəsi, lüks minibar."},
+        {"name": "Lüks Meşə Villası", "price": "450 AZN / gecə", "desc": "Tam müstəqil villa, xüsusi cakuzi, terras və şəxsi xidmət."}
+      ],
+      "reviews": [
+        {"user": "Nigar Aliyeva", "score": "10", "comment": "Möhtəşəm spa və təmizlik! Dağ mənzərəsinə heyran qaldıq."},
+        {"user": "Emin Mammadov", "score": "9.2", "comment": "Restoranda Şəki pitisi əla idi. Personala təşəkkürlər."}
+      ],
+      "faq": [
+        {"q": "Giriş və çıxış saatları hansılardır?", "a": "Giriş saatı 14:00-dan başlayır, çıxış saatı isə növbəti gün 12:00-a qədərdir."},
+        {"q": "Qiymətə səhər yeməyi daxildir?", "a": "Bəli, rəqəmsal platformamız üzərindən edilən bütün rezervasiyalara açıq büfe səhər yeməyi daxildir."}
+      ],
+      "features": ["Qapalı və Açıq Hovuz", "Premium SPA & Masaj", "Müasir Fitnes Zalı", "Pulsuz Avtoparking", "Lüks Restoran"]
+    },
+    "en": {
+      "title": "Marxal Resort & Spa",
+      "desc": "Luxury relaxation in the embrace of mountains, a magnificent spa center, and a world of five-star comfort awaits you in Sheki. Located just 10 minutes away from the Sheki Khan Palace, this complex combines modern luxury with pure nature.",
+      "room_types": [
+        {"name": "Standard Double Room", "price": "140 AZN / night", "desc": "Mountain view balcony, king-size bed, fully equipped."},
+        {"name": "Premium Family Suite", "price": "220 AZN / night", "desc": "2 bedrooms, large living space, luxury minibar."},
+        {"name": "Luxury Forest Villa", "price": "450 AZN / night", "desc": "Fully independent villa, private jacuzzi, terrace & butler."}
+      ],
+      "reviews": [
+        {"user": "Nigar Aliyeva", "score": "10", "comment": "Magnificent spa and cleanliness! We were amazed by the mountain view."},
+        {"user": "Emin Mammadov", "score": "9.2", "comment": "The Sheki piti at the restaurant was excellent. Thanks to the staff."}
+      ],
+      "faq": [
+        {"q": "What are the check-in and check-out times?", "a": "Check-in starts from 14:00, and check-out is until 12:00 the next day."},
+        {"q": "Is breakfast included in the price?", "a": "Yes, all bookings made through our digital platform include an open-buffet breakfast."}
+      ],
+      "features": ["Indoor & Outdoor Pool", "Premium SPA & Massage", "Modern Fitness Center", "Free Secure Parking", "Luxury Restaurant"]
+    }
+  }
+]

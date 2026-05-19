@@ -1,0 +1,36 @@
+[
+  {
+    "id": "ent_theatre",
+    "price_az": "5 - 12 AZN",
+    "price_en": "5 - 12 AZN",
+    "badge_az": "Mədəniyyət / Teatr",
+    "badge_en": "Culture / Theatre",
+    "image": "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=800",
+    "images": [
+      "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=600",
+      "https://images.unsplash.com/photo-1503095396549-807759245b35?w=600",
+      "https://images.unsplash.com/photo-1514306191717-452ec28c7814?w=600",
+      "https://images.unsplash.com/photo-1460881680858-30d872d5b530?w=600"
+    ],
+    "az": {
+      "title": "Sabiit Rəhman adına Şəki Dövlət Dram Teatrı",
+      "desc": "Köklü bir tarixə malik olan Şəki Teatrı, il boyu yerli və xarici klassik tamaşaları, komediyaları və mədəniyyət tədbirlərini sənətsevərlərə təqdim edir. Möhtəşəm akustikası və aktyor heyəti ilə şəhərin mədəniyyət ürəyidir.",
+      "type": "Mədəniyyət Ocağı",
+      "events": [
+        {"date": "Hər Şənbə, 19:00", "title": "Tamaşa: 'Ölülər' (Cəlil Məmmədquluzadə)", "status": "Bilet Var"},
+        {"date": "Hər Bazar, 15:00", "title": "Uşaqlar üçün Musiqili Nağıl Saatı", "status": "Giriş Sərbəst"},
+        {"date": "28 May, 20:00", "title": "Milli Müstəqillik Günü Xüsusi Konsert Proqramı", "status": "Tezliklə"}
+      ]
+    },
+    "en": {
+      "title": "Sabit Rahman Sheki State Drama Theatre",
+      "desc": "With a deep-rooted history, Sheki Theatre presents local and international classic plays, comedies, and cultural events throughout the year. It stands as the cultural heartbeat of the city.",
+      "type": "Cultural Center",
+      "events": [
+        {"date": "Every Saturday, 19:00", "title": "Play: 'The Dead' (Jalil Mammadguluzadeh)", "status": "Tickets Available"},
+        {"date": "Every Sunday, 15:00", "title": "Musical Storytelling for Children", "status": "Free Entry"},
+        {"date": "May 28, 20:00", "title": "National Independence Day Gala Concert", "status": "Coming Soon"}
+      ]
+    }
+  }
+]

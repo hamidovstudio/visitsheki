@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurants & E-Menus — Sheki Digital</title>
+    <meta name="description" content="Şəki restoranları, şəffaf qiymətli rəqəmsal e-menyular və milli dad nöqtələri.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <span class="logo-accent">Sheki</span>Digital
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" data-key="navHome">Ana Səhifə</a>
+            <a href="tours.html" data-key="navTours">Turlar</a>
+            <a href="hotels.html" data-key="navHotels">Otellər</a>
+            <a href="rent-homes.html" data-key="navHomes">Günlük Evlər</a>
+            <a href="restaurants.html" class="active" data-key="navRestaurants">Restoranlar</a>
+            <a href="crafts-shop.html" data-key="navShop">Mağaza</a>
+            <a href="entertainment.html" data-key="navEnt">Əyləncə</a>
+            <a href="blog.html" data-key="navBlog">Bloq</a>
+        </nav>
+        <div class="header-right">
+            <div class="language-selector">
+                <button class="lang-btn" onclick="changeLanguage('az')" id="btn-lang-az">AZ</button>
+                <button class="lang-btn" onclick="changeLanguage('en')" id="btn-lang-en">EN</button>
+            </div>
+            <button class="mobile-menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-nav-overlay" id="mobileMenu">
+        <button class="close-mobile-menu" id="menuClose"><i class="fa-solid fa-xmark"></i></button>
+        <nav class="mobile-nav-links">
+            <a href="index.html" data-key="navHome">Ana Səhifə</a>
+            <a href="tours.html" data-key="navTours">Turlar</a>
+            <a href="hotels.html" data-key="navHotels">Otellər</a>
+            <a href="rent-homes.html" data-key="navHomes">Günlük Evlər</a>
+            <a href="restaurants.html" class="active" data-key="navRestaurants">Restoranlar</a>
+            <a href="crafts-shop.html" data-key="navShop">Mağaza</a>
+            <a href="entertainment.html" data-key="navEnt">Əyləncə</a>
+            <a href="blog.html" data-key="navBlog">Bloq</a>
+        </nav>
+    </div>
+
+    <main class="showcase-container" style="margin-top: 140px; min-height: 60vh;">
+        <div class="section-header">
+            <h2 id="page-title">Restoranlar & Dad Nöqtələri</h2>
+            <div class="header-line"></div>
+        </div>
+        <div id="restaurants-grid" class="dynamic-grid"></div>
+    </main>
+
+    <div id="global-footer-mount"></div>
+
+    <script src="app.js"></script>
+    <script>
+        const localDict = {
+            az: { pageTitle: "Restoranlar & Dad Nöqtələri", btnMore: "Menyuya Bax", statusOpen: "Açıqdır", statusClosed: "Bağlıdır" },
+            en: { pageTitle: "Restaurants & Gastronomy", btnMore: "View Menu", statusOpen: "Open Now", statusClosed: "Closed" }
+        };
+
+        function renderArticles() { fetchAndRenderRestaurants(); }
+
+        function fetchAndRenderRestaurants() {
+            document.getElementById("page-title").innerText = localDict[activeLang].pageTitle;
+            const grid = document.getElementById("restaurants-grid");
+            grid.innerHTML = "<p style='color:var(--text-gray);'>Yüklənir / Loading...</p>";
+
+            fetch('./db/restaurants.json')
+                .then(res => res.json())
+                .then(data => {
+                    grid.innerHTML = "";
+                    const currentHour = new Date().getHours();
+
+                    data.forEach(rest => {
+                        const localData = rest[activeLang];
+                        const isOpen = currentHour >= rest.open_hour && currentHour < rest.close_hour;
+                        
+                        let statusHTML = isOpen ? 
+                            `<span class="card-badge" style="color:var(--sheki-green);"><i class="fa-solid fa-circle"></i> ${localDict[activeLang].statusOpen}</span>` : 
+                            `<span class="card-badge" style="color:var(--sheki-red);"><i class="fa-solid fa-circle"></i> ${localDict[activeLang].statusClosed}</span>`;
+
+                        const card = `
+                            <div class="premium-card">
+                                <div class="card-img-wrapper">
+                                    <img src="${rest.image}" alt="${localData.title}">
+                                    ${statusHTML}
+                                </div>
+                                <div class="card-info">
+                                    <span style="font-size:12px; color:var(--sheki-gold); font-weight:700; text-transform:uppercase;">${localData.category}</span>
+                                    <h3 style="margin-top:4px;">${localData.title}</h3>
+                                    <p>${localData.desc}</p>
+                                    <div class="card-footer">
+                                        <span class="card-price" style="font-size:13px; color:var(--text-gray); font-weight:500;">
+                                            <i class="fa-regular fa-clock"></i> ${rest.open_hour}:00 - ${rest.close_hour}:00
+                                        </span>
+                                        <a href="restaurant-detail.html?id=${rest.id}&lang=${activeLang}" class="btn-card-action">
+                                            ${localDict[activeLang].btnMore} <i class="fa-solid fa-utensils"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        grid.insertAdjacentHTML('beforeend', card);
+                    });
+                })
+                .catch(err => {
+                    grid.innerHTML = "<p style='color:var(--sheki-red);'>Error loading gastronomy data.</p>";
+                });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheki Digital Portal — Smart City & Premium Tourism Guide</title>
+    <meta name="description" content="Şəki şəhərinin rəqəmsal platforması. Komissiyasız günlük evlər, otellər, rəqəmsal restoran menyuları, turlar və yerli sənətkarlıq mağazası.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <span class="logo-accent">Sheki</span>Digital
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="active" data-key="navHome">Ana Səhifə</a>
+            <a href="tours.html" data-key="navTours">Turlar</a>
+            <a href="hotels.html" data-key="navHotels">Otellər</a>
+            <a href="rent-homes.html" data-key="navHomes">Günlük Evlər</a>
+            <a href="restaurants.html" data-key="navRestaurants">Restoranlar</a>
+            <a href="crafts-shop.html" data-key="navShop">Mağaza</a>
+            <a href="entertainment.html" data-key="navEnt">Əyləncə</a>
+            <a href="blog.html" data-key="navBlog">Bloq</a>
+        </nav>
+        <div class="header-right">
+            <div class="language-selector">
+                <button class="lang-btn" onclick="changeLanguage('az')" id="btn-lang-az">AZ</button>
+                <button class="lang-btn" onclick="changeLanguage('en')" id="btn-lang-en">EN</button>
+            </div>
+            <button class="mobile-menu-toggle" id="menuToggle"><i class="fa-solid fa-bars-staggered"></i></button>
+        </div>
+    </header>
+
+    <div class="mobile-nav-overlay" id="mobileMenu">
+        <button class="close-mobile-menu" id="menuClose"><i class="fa-solid fa-xmark"></i></button>
+        <nav class="mobile-nav-links">
+            <a href="index.html" class="active" data-key="navHome">Ana Səhifə</a>
+            <a href="tours.html" data-key="navTours">Turlar</a>
+            <a href="hotels.html" data-key="navHotels">Otellər</a>
+            <a href="rent-homes.html" data-key="navHomes">Günlük Evlər</a>
+            <a href="restaurants.html" data-key="navRestaurants">Restoranlar</a>
+            <a href="crafts-shop.html" data-key="navShop">Mağaza</a>
+            <a href="entertainment.html" data-key="navEnt">Əyləncə</a>
+            <a href="blog.html" data-key="navBlog">Bloq</a>
+        </nav>
+    </div>
+
+    <section class="showcase-container" style="margin-top: 40px; padding-bottom: 20px;">
+        <div style="background: linear-gradient(135deg, rgba(20,20,20,0.6) 0%, rgba(0,0,0,0.8) 100%), url('https://images.unsplash.com/photo-1565008447742-97f6f38c985c?q=80&w=1600') center/cover; padding: 80px 40px; border-radius: var(--radius-luxury); border: 1px solid var(--border-glass); text-align: center; box-shadow: var(--shadow-luxury);">
+            <span id="hero-badge" class="card-badge" style="position: relative; display: inline-block; margin-bottom: 20px; background: rgba(212,175,55,0.15); color: var(--sheki-gold); padding: 6px 16px;">Smart City Ecosystem</span>
+            <h1 id="hero-title" style="font-size: 46px; font-weight: 800; color: #fff; line-height: 1.15; letter-spacing: -1px; max-width: 800px; margin: 0 auto 20px auto;"></h1>
+            <p id="hero-desc" style="font-size: 18px; color: var(--text-gray); max-width: 600px; margin: 0 auto 35px auto; line-height: 1.6;"></p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <button onclick="window.location.href='tours.html'" class="btn-card-action" style="padding: 14px 28px; background: var(--sheki-red); color: #fff; font-weight: 700; border-radius: 10px;" id="btn-hero-primary"></button>
+                <button onclick="window.location.href='hotels.html'" class="btn-card-action" style="padding: 14px 28px; background: var(--surface-dark); border: 1px solid var(--border-glass);" id="btn-hero-secondary"></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="showcase-container" style="padding-top: 20px; padding-bottom: 50px; margin-bottom: 40px;">
+        <div class="dynamic-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+            <div onclick="window.location.href='tours.html'" style="background: var(--surface-dark); border: 1px solid var(--border-glass); padding: 25px 15px; border-radius: 16px; text-align: center; cursor: pointer; transition: 0.3s ease;" class="premium-card">
+                <i class="fa-solid fa-route" style="font-size: 28px; color: var(--sheki-gold); margin-bottom: 12px;"></i>
+                <h4 style="font-size: 14px; color: #fff;" data-key="navTours">Turlar</h4>
+            </div>
+            <div onclick="window.location.href='hotels.html'" style="background: var(--surface-dark); border: 1px solid var(--border-glass); padding: 25px 15px; border-radius: 16px; text-align: center; cursor: pointer; transition: 0.3s ease;" class="premium-card">
+                <i class="fa-solid fa-hotel" style="font-size: 28px; color: var(--sheki-gold); margin-bottom: 12px;"></i>
+                <h4 style="font-size: 14px; color: #fff;" data-key="navHotels">Otellər</h4>
+            </div>
+            <div onclick="window.location.href='rent-homes.html'" style="background: var(--surface-dark); border: 1px solid var(--border-glass); padding: 25px 15px; border-radius: 16px; text-align: center; cursor: pointer; transition: 0.3s ease;" class="premium-card">
+                <i class="fa-solid fa-house-chimney" style="font-size: 28px; color: var(--sheki-gold); margin-bottom: 12px;"></i>
+                <h4 style="font-size: 14px; color: #fff;" data-key="navHomes">Günlük Evlər</h4>
+            </div>
+            <div onclick="window.location.href='restaurants.html'" style="background: var(--surface-dark); border: 1px solid var(--border-glass); padding: 25px 15px; border-radius: 16px; text-align: center; cursor: pointer; transition: 0.3s ease;" class="premium-card">
+                <i class="fa-solid fa-utensils" style="font-size: 28px; color: var(--sheki-gold); margin-bottom: 12px;"></i>
+                <h4 style="font-size: 14px; color: #fff;" data-key="navRestaurants">Restoranlar</h4>
+            </div>
+            <div onclick="window.location.href='crafts-shop.html'" style="background: var(--surface-dark); border: 1px solid var(--border-glass); padding: 25px 15px; border-radius: 16px; text-align: center; cursor: pointer; transition: 0.3s ease;" class="premium-card">
+                <i class="fa-solid fa-gifts" style="font-size: 28px; color: var(--sheki-gold); margin-bottom: 12px;"></i>
+                <h4 style="font-size: 14px; color: #fff;" data-key="navShop">Mağaza</h4>
+            </div>
+        </div>
+    </section>
+
+    <section class="showcase-container" style="margin-bottom: 90px;">
+        <div style="margin-bottom: 25px;">
+            <h2 style="font-size: 26px; font-weight: 800; color: #fff;" id="sec-tours-title"></h2>
+            <p style="font-size: 14px; color: var(--text-gray); margin-top: 4px;" id="sec-tours-desc"></p>
+        </div>
+        <div id="index-tours-grid" class="dynamic-grid"></div>
+    </section>
+
+    <section class="showcase-container" style="margin-bottom: 90px;">
+        <div style="margin-bottom: 25px;">
+            <h2 style="font-size: 26px; font-weight: 800; color: #fff;" id="sec-hotels-title"></h2>
+            <p style="font-size: 14px; color: var(--text-gray); margin-top: 4px;" id="sec-hotels-desc"></p>
+        </div>
+        <div id="index-hotels-grid" class="dynamic-grid"></div>
+    </section>
+
+    <section class="showcase-container" style="margin-bottom: 90px;">
+        <div style="margin-bottom: 25px;">
+            <h2 style="font-size: 26px; font-weight: 800; color: #fff;" id="sec-homes-title"></h2>
+            <p style="font-size: 14px; color: var(--text-gray); margin-top: 4px;" id="sec-homes-desc"></p>
+        </div>
+        <div id="index-homes-grid" class="dynamic-grid"></div>
+    </section>
+
+    <section class="showcase-container" style="margin-bottom: 90px;">
+        <div style="margin-bottom: 25px;">
+            <h2 style="font-size: 26px; font-weight: 800; color: #fff;" id="sec-rest-title"></h2>
+            <p style="font-size: 14px; color: var(--text-gray); margin-top: 4px;" id="sec-rest-desc"></p>
+        </div>
+        <div id="index-restaurants-grid" class="dynamic-grid"></div>
+    </section>
+
+    <section class="showcase-container" style="margin-bottom: 90px;">
+        <div style="margin-bottom: 25px;">
+            <h2 style="font-size: 26px; font-weight: 800; color: #fff;" id="sec-shop-title"></h2>
+            <p style="font-size: 14px; color: var(--text-gray); margin-top: 4px;" id="sec-shop-desc"></p>
+        </div>
+        <div id="index-shop-grid" class="dynamic-grid"></div>
+    </section>
+
+    <section class="showcase-container" style="margin-bottom: 90px;">
+        <div style="margin-bottom: 25px;">
+            <h2 style="font-size: 26px; font-weight: 800; color: #fff;" id="sec-ent-title"></h2>
+            <p style="font-size: 14px; color: var(--text-gray); margin-top: 4px;" id="sec-ent-desc"></p>
+        </div>
+        <div id="index-entertainment-grid" class="dynamic-grid"></div>
+    </section>
+
+    <section class="showcase-container" style="margin-bottom: 100px;">
+        <div style="margin-bottom: 25px;">
+            <h2 style="font-size: 26px; font-weight: 800; color: #fff;" id="sec-blog-title"></h2>
+            <p style="font-size: 14px; color: var(--text-gray); margin-top: 4px;" id="sec-blog-desc"></p>
+        </div>
+        <div id="index-blog-grid" class="dynamic-grid"></div>
+    </section>
+
+    <div id="global-footer-mount"></div>
+
+    <script src="app.js"></script>
+    <script>
+        const indexDict = {
+            az: {
+                heroTitle: "Şəki İpək Yolu Rəqəmsal Transformasiya Portalı",
+                heroDesc: "Komissiyasız birbaşa yerli iqtisadiyyat, premium turizm bələdçiləri, rəqəmsal restoran menyuları və sənətkarlıq ekosistemi.",
+                btnHero1: "Turları Kəşf Et", btnHero2: "Lüks Otellər",
+                tTitle: "Mədəniyyət və Şəhər Turları", tDesc: "Peşəkar bələdçilər və səsli bələdçi dəstəkli premium marşrutlar.",
+                hTitle: "Premium Yaşayış Kompleksləri", hDesc: "Şəkinin ən prestijli otelləri və lüks istirahət zonaları.",
+                hmTitle: "Eksklüziv Günlük Evlər", hmDesc: "Birbaşa sahibindən, komissiyasız premium mülklər və villalar.",
+                rTitle: "Ağıllı Qastronomiya Menyuları", rDesc: "Şəki mətbəxinin inciləri və rəqəmsal sifariş dəstəkli restoranlar.",
+                sTitle: "Sənətkarlıq və Suvenirlər", sDesc: "Yerli ustaların əl işləri, şəbəkə və ipək məhsullarının birbaşa satışı.",
+                eTitle: "Əyləncə və Mədəni Tədbirlər", eDesc: "Teatr tamşaları, festivallar və şəhərdəki aktiv istirahət nöqtələri.",
+                bTitle: "Şəki Rəqəmsal Bloq", bDesc: "Şəkinin zəngin tarixi və gizli qalmış editoryal hekayələri.",
+                btnRead: "Oxu <i class='fa-solid fa-book-open'></i>",
+                btnDetails: "Ətraflı <i class='fa-solid fa-arrow-right-long'></i>"
+            },
+            en: {
+                heroTitle: "Sheki Silk Road Digital Transformation Portal",
+                heroDesc: "Commission-free local economy, premium tourism guides, smart restaurant e-menus, and artisan ecosystems.",
+                btnHero1: "Explore Guided Tours", btnHero2: "Luxury Accommodations",
+                tTitle: "Cultural & Heritage Tours", tDesc: "Premium routes with professional guides and audio-guide architecture.",
+                hTitle: "Premium Stays & Prestige Hotels", hDesc: "The most prestigious hotels and luxury resorts in Sheki.",
+                hmTitle: "Exclusive Daily Rental Houses", hmDesc: "Directly from verified owners, premium commission-free properties.",
+                rTitle: "Smart Gastronomy E-Menus", rDesc: "The gems of Sheki traditional cuisine and verified digital restaurants.",
+                sTitle: "Artisan Crafts & Local Shop", sDesc: "Direct trade from local masters, historic Shebeke and premium silk products.",
+                eTitle: "Entertainment & Cultural Canvas", eDesc: "Theaters, live festivals, and high-end leisure spots in the city.",
+                bTitle: "Sheki Cultural Editorial", bDesc: "Exclusive articles about local history, traditional crafts, and stories.",
+                btnRead: "Read <i class='fa-solid fa-book-open'></i>",
+                btnDetails: "Details <i class='fa-solid fa-arrow-right-long'></i>"
+            }
+        };
+
+        function renderArticles() {
+            syncIndexLocalizations();
+            load3GridPayload('./db/tours.json', 'index-tours-grid', 'tour');
+            load3GridPayload('./db/hotels.json', 'index-hotels-grid', 'hotel');
+            load3GridPayload('./db/homes.json', 'index-homes-grid', 'home'); // app.js parametresine tam uyumlu hale getirildi!
+            load3GridPayload('./db/restaurants.json', 'index-restaurants-grid', 'restaurant');
+            load3GridPayload('./db/crafts.json', 'index-shop-grid', 'shop');
+            load3GridPayload('./db/entertainment.json', 'index-entertainment-grid', 'entertainment');
+            load3GridPayload('./db/blog.json', 'index-blog-grid', 'blog');
+        }
+
+        function syncIndexLocalizations() {
+            const d = indexDict[activeLang];
+            document.getElementById("hero-title").innerText = d.heroTitle;
+            document.getElementById("hero-desc").innerText = d.heroDesc;
+            document.getElementById("btn-hero-primary").innerText = d.btnHero1;
+            document.getElementById("btn-hero-secondary").innerText = d.btnHero2;
+            
+            document.getElementById("sec-tours-title").innerText = d.tTitle; document.getElementById("sec-tours-desc").innerText = d.tDesc;
+            document.getElementById("sec-hotels-title").innerText = d.hTitle; document.getElementById("sec-hotels-desc").innerText = d.hDesc;
+            document.getElementById("sec-homes-title").innerText = d.hmTitle; document.getElementById("sec-homes-desc").innerText = d.hmDesc;
+            document.getElementById("sec-rest-title").innerText = d.rTitle; document.getElementById("sec-rest-desc").innerText = d.rDesc;
+            document.getElementById("sec-shop-title").innerText = d.sTitle; document.getElementById("sec-shop-desc").innerText = d.sDesc;
+            document.getElementById("sec-ent-title").innerText = d.eTitle; document.getElementById("sec-ent-desc").innerText = d.eDesc;
+            document.getElementById("sec-blog-title").innerText = d.bTitle; document.getElementById("sec-blog-desc").innerText = d.bDesc;
+        }
+
+        function load3GridPayload(jsonPath, targetGridId, moduleType) {
+            const grid = document.getElementById(targetGridId);
+            if(!grid) return;
+
+            fetch(jsonPath)
+                .then(res => res.json())
+                .then(data => {
+                    grid.innerHTML = "";
+                    const top3 = data.slice(0, 3);
+
+                    top3.forEach(item => {
+                        const localData = item[activeLang];
+                        let cardHtml = "";
+
+                        if (moduleType === 'blog') {
+                            const readTime = activeLang === "az" ? item.read_time_az : item.read_time_en;
+                            cardHtml = `
+                                <article class="premium-card">
+                                    <div class="card-img-wrapper" style="height:200px;"><img src="${item.image}" alt=""></div>
+                                    <div class="card-info">
+                                        <span style="font-size:12px; color:var(--text-gray); font-weight:600;"><i class="fa-regular fa-clock"></i> ${readTime} | ${item.date}</span>
+                                        <h3 style="margin-top:6px; font-size:19px; line-height:1.3; height:50px; overflow:hidden;">${localData.title}</h3>
+                                        <p style="height:60px; overflow:hidden; text-overflow:ellipsis;">${localData.subtitle}</p>
+                                        <div class="card-footer" style="padding-top:14px; border-top:1px solid var(--border-glass)">
+                                            <span style="font-size:13px; font-weight:600; color:var(--sheki-gold);"><i class="fa-solid fa-pen-nib"></i> ${localData.author.split(" ")[0]}</span>
+                                            <a href="blog-detail.html?id=${item.id}&lang=${activeLang}" class="btn-card-action" style="padding:6px 14px;">${indexDict[activeLang].btnRead}</a>
+                                        </div>
+                                    </div>
+                                </article>
+                            `;
+                        } else if (moduleType === 'restaurant') {
+                            cardHtml = `
+                                <div class="premium-card">
+                                    <div class="card-img-wrapper"><img src="${item.image}" alt=""><span class="card-badge">${localData.category}</span></div>
+                                    <div class="card-info">
+                                        <h3>${localData.title}</h3>
+                                        <p>${localData.desc}</p>
+                                        <div class="card-footer">
+                                            <span class="card-price" style="font-size:13px; color:var(--text-gray);"><i class="fa-regular fa-clock"></i> ${item.open_hour}:00 - ${item.close_hour}:00</span>
+                                            <a href="restaurant-detail.html?id=${item.id}&lang=${activeLang}" class="btn-card-action">${indexDict[activeLang].btnDetails}</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        } else if (moduleType === 'shop') {
+                            const badge = activeLang === "az" ? item.badge_az : item.badge_en;
+                            const price = activeLang === "az" ? item.price_az : item.price_en;
+                            cardHtml = `
+                                <div class="premium-card">
+                                    <div class="card-img-wrapper"><img src="${item.image}" alt=""><span class="card-badge">${badge}</span></div>
+                                    <div class="card-info">
+                                        <span style="font-size:12px; color:var(--sheki-gold); font-weight:700;"><i class="fa-solid fa-signature"></i> ${localData.artisan_name}</span>
+                                        <h3 style="margin-top:4px;">${localData.title}</h3>
+                                        <p>${localData.desc}</p>
+                                        <div class="card-footer">
+                                            <span class="card-price">${price}</span>
+                                            <a href="product-detail.html?id=${item.id}&lang=${activeLang}" class="btn-card-action">${indexDict[activeLang].btnDetails}</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        } else {
+                            const badge = activeLang === "az" ? (item.badge_az || item.badge || "") : (item.badge_en || item.badge || "");
+                            const price = activeLang === "az" ? (item.price_az || "") : (item.price_en || "");
+                            
+                            let detailPage = `${moduleType}-detail.html`;
+                            if(moduleType === 'home') detailPage = "home-detail.html"; // Yönlendirme köprüsü tam eşitlendi!
+
+                            cardHtml = `
+                                <div class="premium-card">
+                                    <div class="card-img-wrapper">
+                                        <img src="${item.image}" alt="">
+                                        ${badge ? `<span class="card-badge">${badge}</span>` : ""}
+                                    </div>
+                                    <div class="card-info">
+                                        <h3>${localData.title}</h3>
+                                        <p>${localData.desc}</p>
+                                        <div class="card-footer">
+                                            <span class="card-price">${price}</span>
+                                            <a href="${detailPage}?id=${item.id}&lang=${activeLang}" class="btn-card-action">${indexDict[activeLang].btnDetails}</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }
+
+                        grid.insertAdjacentHTML('beforeend', cardHtml);
+                    });
+                })
+                .catch(err => console.warn(`Payload loading skipped for ${jsonPath}`));
+        }
+    </script>
+</body>
+</html>

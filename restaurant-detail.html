@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Menu — Sheki Digital</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="padding-top: 110px;">
+
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <span class="logo-accent">Sheki</span>Digital
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" data-key="navHome">Ana Səhifə</a>
+            <a href="tours.html" data-key="navTours">Turlar</a>
+            <a href="hotels.html" data-key="navHotels">Otellər</a>
+            <a href="rent-homes.html" data-key="navHomes">Günlük Evlər</a>
+            <a href="restaurants.html" class="active" data-key="navRestaurants">Restoranlar</a>
+            <a href="crafts-shop.html" data-key="navShop">Mağaza</a>
+            <a href="entertainment.html" data-key="navEnt">Əyləncə</a>
+            <a href="blog.html" data-key="navBlog">Bloq</a>
+        </nav>
+        <div class="header-right">
+            <div class="language-selector">
+                <button class="lang-btn" onclick="changeLanguage('az')" id="btn-lang-az">AZ</button>
+                <button class="lang-btn" onclick="changeLanguage('en')" id="btn-lang-en">EN</button>
+            </div>
+            <button class="mobile-menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-nav-overlay" id="mobileMenu">
+        <button class="close-mobile-menu" id="menuClose"><i class="fa-solid fa-xmark"></i></button>
+        <nav class="mobile-nav-links">
+            <a href="index.html" data-key="navHome">Ana Səhifə</a>
+            <a href="tours.html" data-key="navTours">Turlar</a>
+            <a href="hotels.html" data-key="navHotels">Otellər</a>
+            <a href="rent-homes.html" data-key="navHomes">Günlük Evlər</a>
+            <a href="restaurants.html" class="active" data-key="navRestaurants">Restoranlar</a>
+            <a href="crafts-shop.html" data-key="navShop">Mağaza</a>
+            <a href="entertainment.html" data-key="navEnt">Əyləncə</a>
+            <a href="blog.html" data-key="navBlog">Bloq</a>
+        </nav>
+    </div>
+
+    <div class="showcase-container" style="margin-top: 30px; padding-bottom: 0;">
+        <button id="lbl-back" onclick="window.location.href='restaurants.html'" class="btn-card-action" style="background:var(--surface-dark); display: inline-flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-arrow-left-long"></i> Geri Qayıt
+        </button>
+    </div>
+
+    <section class="showcase-container" style="padding-bottom: 20px;">
+        <div class="luxury-gallery-container" id="gallery-mount"></div>
+    </section>
+
+    <div class="showcase-container" style="min-height: 60vh;">
+        <div class="detail-split-layout">
+            
+            <div class="detail-left-content">
+                <span id="rest-category-badge" class="card-badge" style="position:relative; display:inline-block; margin-bottom:10px;"></span>
+                <h1 id="rest-title" style="font-size: 42px; font-weight: 800; margin: 10px 0; letter-spacing: -1px;"></h1>
+                <div class="separator-line"></div>
+                
+                <p id="rest-desc" class="rich-text-area" style="margin-bottom:40px;"></p>
+                
+                <h3 id="lbl-menu-title" style="font-size: 24px; font-weight: 800; margin-bottom: 25px;"><i class="fa-solid fa-book-open"></i> Rəqəmsal E-Menyu</h3>
+                <div id="digital-menu-target" style="display:flex; flex-direction:column; gap:14px; margin-bottom:50px;"></div>
+            </div>
+            
+            <div class="detail-right-sidebar">
+                <div class="sticky-glass-card" style="padding: 24px;">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:15px;">
+                        <i class="fa-solid fa-location-dot" style="color:var(--sheki-red); font-size:20px;"></i>
+                        <h3 style="font-size: 18px; font-weight: 700;" id="lbl-nav-title">Məkanın Konumu</h3>
+                    </div>
+                    <p style="font-size: 13px; color:var(--text-gray); line-height: 1.5; margin-bottom: 20px;" id="lbl-nav-desc">Aşağıdakı canlı interaktiv xəritə vasitəsilə restoranın yerini dəqiq görün.</p>
+                    
+                    <div id="google-maps-iframe-container" style="width:100%; height:260px; border-radius:14px; overflow:hidden; border:1px solid var(--border-glass); background:#1a1d26; margin-bottom: 15px;"></div>
+
+                    <button class="btn-primary" style="width:100%; display:flex; align-items:center; justify-content:center; gap:10px;" id="btn-google-maps-route">
+                        <i class="fa-solid fa-diamond-turn-right"></i> <span id="lbl-route-btn">Naviqasiyanı Başlat</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="global-footer-mount"></div>
+
+    <script src="app.js"></script>
+    <script>
+        const textDict = {
+            az: { back: "Restoranlara Qayıt", menuTitle: "Şəffaf Qiymətli E-Menyu", navTitle: "Məkanın Konumu", navDesc: "Aşağıdakı canlı interaktiv xəritə vasitəsilə restoranın yerini dəqiq görün və marşrut qurun.", btnRoute: "Google Maps ilə Naviqasiya" },
+            en: { back: "Back to Restaurants", menuTitle: "Transparent E-Menu", navTitle: "Venue Location", navDesc: "See the exact location of the restaurant on the interactive live map and plan your route.", btnRoute: "Navigate via Google Maps" }
+        };
+
+        function renderArticles() { buildRestaurantDetailEngine(); }
+
+        function buildRestaurantDetailEngine() {
+            const dict = textDict[activeLang];
+            document.getElementById("lbl-back").innerHTML = `<i class="fa-solid fa-arrow-left-long"></i> ${dict.back}`;
+            document.getElementById("lbl-menu-title").innerHTML = `<i class="fa-solid fa-book-open"></i> ${dict.menuTitle}`;
+            document.getElementById("lbl-nav-title").innerText = dict.navTitle;
+            document.getElementById("lbl-nav-desc").innerText = dict.navDesc;
+            document.getElementById("lbl-route-btn").innerText = dict.btnRoute;
+
+            const params = new URLSearchParams(window.location.search);
+            const restId = params.get("id");
+
+            if(!restId) { window.location.href = "restaurants.html"; return; }
+
+            fetch('./db/restaurants.json')
+                .then(res => res.json())
+                .then(data => {
+                    const rest = data.find(r => r.id === restId);
+                    if(!rest) { window.location.href = "restaurants.html"; return; }
+
+                    const localData = rest[activeLang];
+
+                    document.title = `${localData.title} — E-Menu`;
+                    document.getElementById("rest-title").innerText = localData.title;
+                    document.getElementById("rest-desc").innerText = localData.desc;
+                    document.getElementById("rest-category-badge").innerText = localData.category;
+
+                    document.getElementById("gallery-mount").innerHTML = `
+                        <div class="gallery-slot slot-master"><img src="${rest.images[0]}" alt="Cover Master"></div>
+                        <div class="gallery-slot"><img src="${rest.images[1]}" alt="Aspect B"></div>
+                        <div class="gallery-slot"><img src="${rest.images[2]}" alt="Aspect C"></div>
+                        <div class="gallery-slot" style="grid-column: span 2;"><img src="${rest.images[3]}" alt="Aspect D"></div>
+                    `;
+
+                    // 🤖 GOOGLE FOODESTABLISHMENT (RESTORAN) SCHEMA
+                    injectGoogleSchema({
+                        "@context": "https://schema.org",
+                        "@type": "FoodEstablishment",
+                        "name": localData.title,
+                        "description": localData.desc,
+                        "image": rest.image,
+                        "servesCuisine": localData.category,
+                        "openingHours": `${rest.open_hour}:00-${rest.close_hour}:00`
+                    });
+
+                    document.getElementById("digital-menu-target").innerHTML = localData.menu.map(dish => `
+                        <div style="background:var(--surface-dark); border:1px solid var(--border-glass); border-radius:14px; padding:18px 24px; display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-weight:600; font-size:15px; color:#fff;">${dish.item}</span>
+                            <span style="font-weight:800; font-size:16px; color:var(--sheki-gold);">${dish.price}</span>
+                        </div>
+                    `).join("");
+
+                    document.getElementById("google-maps-iframe-container").innerHTML = `
+                        <iframe src="${rest.google_maps_iframe}" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    `;
+
+                    document.getElementById("btn-google-maps-route").onclick = () => {
+                        window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(localData.title + ' Sheki')}`, '_blank');
+                    };
+                });
+        }
+    </script>
+</body>
+</html>

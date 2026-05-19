@@ -1,0 +1,678 @@
+/* ─── PREMIUM CUSTOM BRAND PARAMETERS (2026 SPEC) ─── */
+:root {
+    --bg-dark: #07090d;
+    --surface-dark: #11141c;
+    --border-glass: rgba(255, 255, 255, 0.06);
+    --text-white: #ffffff;
+    --text-gray: #8d9bad;
+    
+    /* Strategic Regional Brand Tones */
+    --sheki-red: #c0392b;     /* Şəbəkə Şüşəsi Qırmızı Tonu */
+    --sheki-gold: #d4ac0d;    /* Saray Naxışlarının Qızılı Tonu */
+    --sheki-green: #2ecc71;   /* Canlı Aktivlik və WhatsApp Yaşatlı */
+    
+    --radius-luxury: 24px;
+    --shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.55);
+    --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── KÜRESEL SIFIRLAMA VE YAZI TİPİ YAPILANDIRMASI ─── */
+* {
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    overflow-x: hidden;
+}
+
+/* ─── GLASSMORPHIC FIXED HEADER CONFIGURATION ─── */
+.main-header {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 93%;
+    max-width: 1500px;
+    height: 84px;
+    background: rgba(9, 11, 16, 0.78);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-luxury);
+    box-shadow: var(--shadow-premium);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    z-index: 9999;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    cursor: pointer;
+}
+
+.logo-accent {
+    color: var(--sheki-red);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-white);
+    font-weight: 600;
+    margin: 0 14px;
+    font-size: 14px;
+    opacity: 0.65;
+    transition: var(--transition-smooth);
+}
+
+.nav-links a:hover, .nav-links a.active {
+    opacity: 1;
+    color: var(--sheki-red);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Dil Seçim Butonları */
+.language-selector {
+    display: flex;
+    gap: 5px;
+}
+
+.language-selector .lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-white);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 10px;
+    cursor: pointer;
+    opacity: 0.3;
+    border-radius: 8px;
+    transition: var(--transition-smooth);
+}
+
+.language-selector .lang-btn.active {
+    opacity: 1;
+    color: var(--sheki-gold);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Mobil Menü Açılış Butonu */
+.mobile-menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* ─── MOBİL NAVİGASYON PANEL ÖRTÜSÜ ─── */
+.mobile-nav-overlay {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 320px;
+    height: 100vh;
+    background: var(--surface-dark);
+    border-left: 1px solid var(--border-glass);
+    z-index: 100000;
+    padding: 40px;
+    box-shadow: -15px 0 50px rgba(0,0,0,0.6);
+    transition: var(--transition-smooth);
+}
+
+.mobile-nav-overlay.open {
+    right: 0;
+}
+
+.close-mobile-menu {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 26px;
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    cursor: pointer;
+}
+
+.mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 60px;
+}
+
+.mobile-nav-links a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+.mobile-nav-links a.active {
+    color: var(--sheki-red);
+    opacity: 1;
+}
+
+/* ─── CINEMATIC HERO BRAND ROW ─── */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 85vh;
+    background: url('https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=1600') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(180deg, rgba(7, 9, 13, 0.1) 0%, rgba(7, 9, 13, 1) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    max-width: 900px;
+    padding: 0 24px;
+    margin-top: 60px;
+}
+
+.hero-tag {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero-content h1 {
+    font-size: 58px;
+    font-weight: 800;
+    margin: 22px 0;
+    line-height: 1.15;
+    letter-spacing: -1.2px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: var(--text-gray);
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.btn-primary {
+    background: var(--sheki-red);
+    color: var(--text-white);
+    padding: 16px 34px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-block;
+    transition: var(--transition-smooth);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-white);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 16px 34px;
+    border-radius: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    margin-left: 15px;
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* ─── PREMIUM CARD CONTAINER GRIDS ─── */
+.showcase-container {
+    max-width: 1500px;
+    margin: -40px auto 0 auto;
+    padding: 0 40px 100px 40px;
+    position: relative;
+    z-index: 10;
+}
+
+.showcase-section {
+    margin-bottom: 90px;
+}
+
+.section-header h2 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    margin-bottom: 12px;
+}
+
+.header-line {
+    width: 50px;
+    height: 4px;
+    background: var(--sheki-red);
+    border-radius: 2px;
+    margin-bottom: 40px;
+}
+
+.dynamic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 32px;
+}
+
+.premium-card {
+    background: var(--surface-dark);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-luxury);
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.premium-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: var(--shadow-premium);
+}
+
+.card-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.premium-card:hover .card-img-wrapper img {
+    transform: scale(1.05);
+}
+
+.card-badge {
+    position: absolute;
+    top: 15px; right: 15px;
+    background: rgba(7, 9, 13, 0.75);
+    backdrop-filter: blur(8px);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-info {
+    padding: 24px;
+}
+
+.card-info h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.card-info p {
+    font-size: 14px;
+    color: var(--text-gray);
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 18px;
+}
+
+.card-price {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--sheki-gold);
+}
+
+.btn-card-action {
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    border: 1px solid var(--border-glass);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.premium-card:hover .btn-card-action {
+    background: var(--text-white);
+    color: var(--bg-dark);
+    border-color: #fff;
+}
+
+/* ─── SYSTEM FOOTER SCHEMATICS ─── */
+/* ─── 2026 ENTERPRISE RICH FOOTER SYSTEM ─── */
+.main-footer {
+    background: #040508;
+    border-top: 1px solid var(--border-glass);
+    padding: 80px 40px 40px 40px;
+    margin-top: 120px;
+    position: relative;
+    clear: both; /* Eğlence ve diğer sayfalardaki grid kırılmalarını engeller */
+    width: 100%;
+}
+
+.footer-content {
+    max-width: 1500px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 2fr; /* 4 Sütunlu Zengin Düzen */
+    gap: 40px;
+}
+
+.footer-brand-col h3 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.footer-brand-col p {
+    color: var(--text-gray);
+    line-height: 1.6;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.footer-links-col h4, .footer-emergency-col h4, .footer-form-col h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--sheki-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.footer-links-col ul, .footer-emergency-col ul {
+    list-style: none;
+}
+
+.footer-links-col ul li, .footer-emergency-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-links-col ul li a {
+    color: var(--text-gray);
+    text-decoration: none;
+    font-size: 14px;
+    transition: var(--transition-smooth);
+}
+
+.footer-links-col ul li a:hover {
+    color: var(--sheki-red);
+    padding-left: 4px;
+}
+
+.footer-emergency-col ul li {
+    color: var(--text-white);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.footer-emergency-col ul li span {
+    color: var(--text-gray);
+    font-weight: 400;
+    display: block;
+    font-size: 12px;
+}
+
+.footer-form-col input, .footer-form-col textarea {
+    width: 100%;
+    background: var(--surface-dark);
+    border: 1px solid var(--border-glass);
+    padding: 14px;
+    border-radius: 10px;
+    color: #fff;
+    margin-bottom: 12px;
+    outline: none;
+    font-size: 13px;
+    transition: var(--transition-smooth);
+}
+
+.footer-form-col input:focus, .footer-form-col textarea:focus {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.footer-form-col textarea {
+    height: 80px;
+    resize: none;
+}
+
+.footer-bottom {
+    max-width: 1500px;
+    margin: 60px auto 0 auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #4a5361;
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Footer Responsive Ayarları */
+@media (max-width: 1200px) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media (max-width: 600px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ─── 📱 2026 HIGH-END RESPONSIVE CORE VIEWPORTS ─── */
+@media (max-width: 1024px) {
+    .nav-links {
+        display: none;
+    }
+    .mobile-menu-toggle {
+        display: block;
+    }
+    .footer-content {
+        flex-direction: column;
+        gap: 45px;
+    }
+    .hero-content h1 {
+        font-size: 42px;
+    }
+    .showcase-container {
+        padding: 20px;
+    }
+    @media (max-width: 768px) {
+    #reviews-target {
+        grid-template-columns: 1fr !important; /* Mobilde yorumları alt alta sırala */
+    }
+}
+}
+
+@media (max-width: 576px) {
+    .dynamic-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-content h1 {
+        font-size: 32px;
+    }
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .btn-secondary {
+        margin-left: 0;
+    }
+}
+/* ─── HOTEL & HOME DETAIL PAGE SPECIAL LAYOUTS ─── */
+.luxury-gallery-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 220px);
+    gap: 16px;
+    margin-top: 30px;
+    border-radius: var(--radius-luxury);
+    overflow: hidden;
+}
+
+.gallery-slot {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--surface-dark);
+}
+
+.gallery-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.gallery-slot:hover img {
+    transform: scale(1.04);
+}
+
+/* Büyük Ana Fotoğraf Slotu */
+.slot-master {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+/* Detay Sayfası İki Sütunlu Yerleşim */
+.detail-split-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+    margin-top: 40px;
+}
+
+.detail-left-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.separator-line {
+    width: 80px;
+    height: 3px;
+    background: var(--sheki-gold);
+    margin: 10px 0 25px 0;
+    border-radius: 2px;
+}
+
+.rich-text-area {
+    font-size: 16px;
+    color: var(--text-gray);
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+/* Özellikler (Amenities) Seçenek Listesi */
+.amenities-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.amenity-pill {
+    background: var(--surface-dark);
+    border: 1px solid var(--border-glass);
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition-smooth);
+}
+
+.amenity-pill:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* Sağ Taraf Sabit Fiyat Kartı */
+.sticky-glass-card {
+    position: sticky;
+    top: 130px;
+    background: linear-gradient(135deg, rgba(17, 20, 28, 0.9) 0%, rgba(10, 12, 18, 0.95) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-luxury);
+    padding: 35px;
+    box-shadow: var(--shadow-premium);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+/* ─── 📱 DETAIL PAGE RESPONSIVE ─── */
+@media (max-width: 992px) {
+    .luxury-gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        height: auto;
+    }
+    .slot-master {
+        grid-column: span 2;
+        grid-row: span 1;
+        height: 320px;
+    }
+    .gallery-slot {
+        height: 180px;
+    }
+    .detail-split-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .sticky-glass-card {
+        position: static;
+    }
+}

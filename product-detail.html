@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail — Sheki Digital</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <span class="logo-accent">Sheki</span>Digital
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" data-key="navHome">Ana Səhifə</a>
+            <a href="tours.html" data-key="navTours">Turlar</a>
+            <a href="hotels.html" data-key="navHotels">Otellər</a>
+            <a href="rent-homes.html" data-key="navHomes">Günlük Evlər</a>
+            <a href="restaurants.html" data-key="navRestaurants">Restoranlar</a>
+            <a href="crafts-shop.html" data-key="navShop">Mağaza</a>
+            <a href="entertainment.html" data-key="navEnt">Əyləncə</a>
+            <a href="blog.html" data-key="navBlog">Bloq</a>
+        </nav>
+        <div class="header-right">
+            <div class="language-selector">
+                <button class="lang-btn" onclick="changeLanguage('az')" id="btn-lang-az">AZ</button>
+                <button class="lang-btn" onclick="changeLanguage('en')" id="btn-lang-en">EN</button>
+            </div>
+            <button class="mobile-menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-nav-overlay" id="mobileMenu">
+        <button class="close-mobile-menu" id="menuClose"><i class="fa-solid fa-xmark"></i></button>
+        <nav class="mobile-nav-links">
+            <a href="index.html" data-key="navHome">Ana Səhifə</a>
+            <a href="tours.html" data-key="navTours">Turlar</a>
+            <a href="hotels.html" data-key="navHotels">Otellər</a>
+            <a href="rent-homes.html" data-key="navHomes">Günlük Evlər</a>
+            <a href="restaurants.html" data-key="navRestaurants">Restoranlar</a>
+            <a href="crafts-shop.html" data-key="navShop">Mağaza</a>
+            <a href="entertainment.html" data-key="navEnt">Əyləncə</a>
+            <a href="blog.html" data-key="navBlog">Bloq</a>
+        </nav>
+    </div>
+
+    <div class="showcase-container" style="margin-top: 30px; padding-bottom: 0;">
+        <button id="lbl-back" onclick="window.location.href='crafts-shop.html'" class="btn-card-action" style="background:var(--surface-dark); display: inline-flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-arrow-left-long"></i> Mağazaya Qayıt
+        </button>
+    </div>
+
+    <section class="showcase-container" style="padding-bottom: 20px;">
+        <div class="luxury-gallery-container" id="gallery-mount"></div>
+    </section>
+
+    <div class="showcase-container" style="min-height: 60vh;">
+        <div class="detail-split-layout">
+            
+            <div class="detail-left-content">
+                <div id="badge-target"></div>
+                <h1 id="product-title" style="font-size: 38px; font-weight: 800; margin: 15px 0; letter-spacing: -1px;"></h1>
+                <h4 id="artisan-name-label" style="color:var(--sheki-gold); font-weight:600; font-size:16px; margin-bottom:10px;"></h4>
+                <div class="separator-line"></div>
+                
+                <p id="product-desc" class="rich-text-area" style="margin-bottom:35px;"></p>
+                
+                <h3 id="lbl-specs" style="font-size: 22px; font-weight: 700; margin-bottom: 20px;">Ürünün Texniki Göstəriciləri</h3>
+                <div id="specs-target" class="amenities-bento-grid" style="margin-bottom: 50px;"></div>
+            </div>
+            
+            <div class="detail-right-sidebar">
+                <div class="sticky-glass-card" style="padding: 30px; text-align:center;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 25px;">
+                        <span style="font-size: 13px; font-weight: 700; text-transform:uppercase; color:var(--text-gray);" id="lbl-price-txt">Ədalətli Qiymət</span>
+                        <span id="product-price-tag" style="font-size: 24px; font-weight: 800; color:var(--sheki-gold);"></span>
+                    </div>
+                    
+                    <i class="fa-brands fa-whatsapp" style="font-size: 46px; color:var(--sheki-green); margin-bottom: 15px;"></i>
+                    <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 10px;" id="lbl-order-title">Zanaatkara Birbaşa Sifariş</h3>
+                    <p style="font-size: 13px; color:var(--text-gray); line-height: 1.5; margin-bottom: 25px;" id="lbl-order-desc">Heç bir vasitəçi və komissiya olmadan, birbaşa ustanın özünə sifariş sorğusu göndərin.</p>
+                    
+                    <button class="btn-primary" style="width:100%; background:var(--sheki-green); display:flex; align-items:center; justify-content:center; gap:10px;" id="btn-whatsapp-order">
+                        <i class="fa-brands fa-whatsapp"></i> <span id="lbl-order-btn">Ustaya Sifariş Göndər</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="global-footer-mount"></div>
+
+    <script src="app.js"></script>
+    <script>
+        const textDict = {
+            az: { back: "Mağazaya Qayıt", specs: "Məhsulun Texniki Göstəriciləri", priceTxt: "Ədalətli Qiymət", orderTitle: "Ustaya Birbaşa Sifariş", orderDesc: "Heç bir vasitəçi olmadan, məhsulun pulu 100% birbaşa sənətkara çatacaq şəkildə WhatsApp sifarişi qurun.", btnOrder: "WhatsApp ilə Sifariş Et" },
+            en: { back: "Back to Shop", specs: "Technical Specifications", priceTxt: "Fair Price", orderTitle: "Direct Artisan Order", orderDesc: "No middlemen. Create a direct WhatsApp order ensuring 100% of the payment reaches the master craftsman.", btnOrder: "Order via WhatsApp" }
+        };
+
+        function renderArticles() { buildProductDetailEngine(); }
+
+        function buildProductDetailEngine() {
+            const dict = textDict[activeLang];
+            document.getElementById("lbl-back").innerText = dict.back;
+            document.getElementById("lbl-specs").innerText = dict.specs;
+            document.getElementById("lbl-price-txt").innerText = dict.priceTxt;
+            document.getElementById("lbl-order-title").innerText = dict.orderTitle;
+            document.getElementById("lbl-order-desc").innerText = dict.orderDesc;
+            document.getElementById("lbl-order-btn").innerText = dict.btnOrder;
+
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get("id");
+
+            if(!productId) { window.location.href = "crafts-shop.html"; return; }
+
+            fetch('./db/crafts.json')
+                .then(res => res.json())
+                .then(data => {
+                    const item = data.find(c => c.id === productId);
+                    if(!item) { window.location.href = "crafts-shop.html"; return; }
+
+                    const localData = item[activeLang];
+                    targetArtisanPhone = item.artisan_whatsapp;
+                    currentProductTitle = localData.title;
+
+                    document.title = `${localData.title} — Shop`;
+                    document.getElementById("product-title").innerText = localData.title;
+                    document.getElementById("artisan-name-label").innerHTML = `<i class="fa-solid fa-user-gear"></i> ${localData.artisan_name}`;
+                    document.getElementById("product-desc").innerText = localData.desc;
+                    document.getElementById("product-price-tag").innerText = activeLang === "az" ? item.price_az : item.price_en;
+                    document.getElementById("badge-target").innerHTML = `<span class="card-badge" style="position:relative; display:inline-block; margin-bottom:10px;">${activeLang === 'az' ? item.badge_az : item.badge_en}</span>`;
+
+                    document.getElementById("gallery-mount").innerHTML = `
+                        <div class="gallery-slot slot-master"><img src="${item.images[0]}" alt="Master Product"></div>
+                        <div class="gallery-slot"><img src="${item.images[1]}" alt="Detail B"></div>
+                        <div class="gallery-slot"><img src="${item.images[2]}" alt="Detail C"></div>
+                        <div class="gallery-slot" style="grid-column: span 2;"><img src="${item.images[3]}" alt="Detail D"></div>
+                    `;
+
+                    // 🤖 GOOGLE PRODUCT (ÜRÜN) SCHEMA
+                    injectGoogleSchema({
+                        "@context": "https://schema.org",
+                        "@type": "Product",
+                        "name": localData.title,
+                        "description": localData.desc,
+                        "image": item.image,
+                        "offers": {
+                            "@type": "Offer",
+                            "price": item.price_az.replace(/[^0-9]/g, ''),
+                            "priceCurrency": "AZN"
+                        }
+                    });
+
+                    document.getElementById("specs-target").innerHTML = localData.specs.map(s => `
+                        <div class="amenity-pill" style="border-radius:10px;"><i class="fa-solid fa-compass-drafting" style="color:var(--sheki-gold)"></i> ${s}</div>
+                    `).join("");
+
+                    document.getElementById("btn-whatsapp-order").onclick = () => {
+                        let textMessage = activeLang === "az" ? 
+                            `Salam, usta! Sheki Digital platforması üzərində əl işinizi bəyəndim:\n\n📦 *Məhsul:* ${currentProductTitle}\n💰 *Qiymət:* ${item.price_az}` : 
+                            `Hello, Master! I saw your craftwork on the Sheki Digital platform:\n\n📦 *Product:* ${currentProductTitle}\n💰 *Price:* ${item.price_en}`;
+                        window.open(`https://wa.me/${targetArtisanPhone}?text=${encodeURIComponent(textMessage)}`, '_blank');
+                    };
+                });
+        }
+    </script>
+</body>
+</html>

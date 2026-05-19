@@ -1,0 +1,52 @@
+[
+  {
+    "id": "home_mirza",
+    "landlord_whatsapp": "994501234567",
+    "price_az": "60 AZN / gün",
+    "price_en": "60 AZN / day",
+    "badge_az": "Autentik Həyət Evi",
+    "badge_en": "Authentic Guest House",
+    "image": "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800",
+    "images": [
+      "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600",
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600",
+      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600"
+    ],
+    "az": {
+      "title": "Mirzə bəyin Autentik Həyət Evi",
+      "desc": "Şəkinin qədim daş döşəməli küçələrində, Xan Sarayına piyada 5 dəqiqəlik məsafədə yerləşən bu ev sizə əsl Şəki qonaqpərvərliyini yaşadacaq. Geniş avlu, samovar dəstgahı və bağçası mövcuddur.",
+      "features": ["Kondisioner sistemi", "Geniş Yaşıl Avlu", "Əsl Dağ Mənzərəsi", "Milli Samovar Dəsti", "Pulsuz Wi-Fi"]
+    },
+    "en": {
+      "title": "Mirza Bey's Authentic Courtyard House",
+      "desc": "Located on the historic cobblestone streets of Sheki, just a 5-minute walk from the Khan's Palace. This guest house offers you true Sheki hospitality with a wide courtyard, traditional samovar set, and a beautiful garden.",
+      "features": ["Air Conditioning", "Large Green Yard", "Pure Mountain View", "Traditional Samovar", "Free Wi-Fi"]
+    }
+  },
+  {
+    "id": "home_luxury_villa",
+    "landlord_whatsapp": "994709876543",
+    "price_az": "120 AZN / gün",
+    "price_en": "120 AZN / day",
+    "badge_az": "Lüks Panoramik Villa",
+    "badge_en": "Luxury Panoramic Villa",
+    "image": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800",
+    "images": [
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600",
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",
+      "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600"
+    ],
+    "az": {
+      "title": "Yuxarı Karvansaray Yanında Müasir Villa",
+      "desc": "Böyük ailələr və turist qrupları üçün xüsusi olaraq dizayn edilmiş, lüks hovuzlu və Şəki şəhərinə açılan panoramik mənzərəli müasir mülk.",
+      "features": ["Xüsusi Filtrli Hovuz", "Smart Ev Sistemi", "Müasir Geniş Mətbəx", "İstilik Sistemi", "Təhlükəsiz Parking"]
+    },
+    "en": {
+      "title": "Modern Villa Near Upper Karvansaray",
+      "desc": "Specially designed for large families and tourist groups, this modern estate features a private swimming pool and a breathtaking panoramic view opening over Sheki city.",
+      "features": ["Private Filtered Pool", "Smart Home System", "Modern Large Kitchen", "Floor Heating", "Secure Private Parking"]
+    }
+  }
+]

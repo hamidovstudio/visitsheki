@@ -1,0 +1,72 @@
+[
+  {
+    "id": "rest_qaqarin",
+    "open_hour": 9,
+    "close_hour": 23,
+    "image": "https://images.unsplash.com/photo-1544025162-d76694265947?w=800",
+    "images": [
+      "https://images.unsplash.com/photo-1544025162-d76694265947?w=600",
+      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600",
+      "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=600",
+      "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600"
+    ],
+    "google_maps_iframe": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.7197171444933!2d47.1932342!3d41.2038933!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4037d581bf8350ab%3A0xf510cd5693ffbe8a!2sGagarin%20Piti%20House!5e0!3m2!1saz!2saz!4v1716100000000!5m2!1saz!2saz",
+    "az": {
+      "title": "Qaqarin Piti Evi",
+      "desc": "Şəkinin ən məşhur, əsl quyu pitisini və milli təamlarını təqdim edən usta məkan. Nəsildən-nəslə keçən gizli reseptlərlə qədim ləzzət kompleksi.",
+      "category": "Milli Mətbəx",
+      "menu": [
+        {"item": "Şəki Piti (Əsl Quyu Pitisi)", "price": "12.00 AZN"},
+        {"item": "Quzu Kababı (Tikə / Lüla)", "price": "9.00 AZN"},
+        {"item": "Milli Süzmə Daş Qatığı", "price": "3.00 AZN"},
+        {"item": "Şəki Halvası (Xüsusi Çay Süfrəsi)", "price": "5.00 AZN"}
+      ]
+    },
+    "en": {
+      "title": "Gagarin Piti House",
+      "desc": "The most famous venue serving authentic clay-pot 'Piti' and national dishes in Sheki. Traditional taste preserved through generations.",
+      "category": "National Cuisine",
+      "menu": [
+        {"item": "Sheki Piti (Authentic Clay-Pot)", "price": "12.00 AZN"},
+        {"item": "Lamb Shish Kebab (Tike / Lula)", "price": "9.00 AZN"},
+        {"item": "Traditional Strained Yogurt", "price": "3.00 AZN"},
+        {"item": "Sheki Halva (Special Tea Set)", "price": "5.00 AZN"}
+      ]
+    }
+  },
+  {
+    "id": "rest_celepci",
+    "open_hour": 10,
+    "close_hour": 22,
+    "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800",
+    "images": [
+      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600",
+      "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600",
+      "https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?w=600",
+      "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600"
+    ],
+    "google_maps_iframe": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.6!2d47.19!3d41.2!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDEyJzAwLjAiTiA0N8KwMTEnMDAuMCJF!5e0!3m2!1saz!2saz!4v1716100000001!5m2!1saz!2saz",
+    "az": {
+      "title": "Çələbçi Kafe & Restoran",
+      "desc": "Tarixi mərkəzdə lüks və modern atmosferin birləşdiyi, həm milli həm də Avropa mətbəxini təqdim edən premium məkan.",
+      "category": "Modern & Kafe",
+      "menu": [
+        {"item": "Sezar Salatı (Toyuq ilə)", "price": "11.00 AZN"},
+        {"item": "Şəki Sacüstü (Quzu / Toyuq)", "price": "24.00 AZN"},
+        {"item": "Premium Espresso / Cappuccino", "price": "4.50 AZN"},
+        {"item": "Yerli Baq Evlərinin Meyvə Şirəsi", "price": "3.50 AZN"}
+      ]
+    },
+    "en": {
+      "title": "Chelebchi Cafe & Restaurant",
+      "desc": "A premium venue in the historic center combining a modern luxury atmosphere with both traditional and European cuisines.",
+      "category": "Modern & Cafe",
+      "menu": [
+        {"item": "Caesar Salad (With Chicken)", "price": "11.00 AZN"},
+        {"item": "Sheki Sac (Lamb / Chicken)", "price": "24.00 AZN"},
+        {"item": "Premium Espresso / Cappuccino", "price": "4.50 AZN"},
+        {"item": "Local Orchard Fruit Juice", "price": "3.50 AZN"}
+      ]
+    }
+  }
+]

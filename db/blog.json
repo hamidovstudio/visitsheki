@@ -1,0 +1,68 @@
+[
+  {
+    "id": "blog_piti_secrets",
+    "category_id": "gastronomy",
+    "date": "2026-05-15",
+    "read_time_az": "4 dəq oxunma",
+    "read_time_en": "4 min read",
+    "badge_az": "Qastronomiya",
+    "badge_en": "Gastronomy",
+    "image": "https://images.unsplash.com/photo-1544025162-d76694265947?w=800",
+    "az": {
+      "title": "Həqiqi Şəki Pitisinin 5 Gizli Sırrı: Ustalardan Öyrəndik",
+      "subtitle": "Niyə hər qabda bişən yemək əsl piti deyil? Quyruqdan noxuda, bişmə saatından gildən olan dopunun sirrinə qədər hər şey.",
+      "content": "Şəkiyə gəlib piti yemədən dönmək, bu qədim şəhərin mədəniyyətinə qarşı edilən ən böyük günahlardan biridir. Lakin turistlərin ən çox qarşılaşdığı problem: Həqiqi Şəki pitisini saxtalarından necə fərqləndirmək olar?\n\n1. Gil Qab (Dopu) Faktoru: Əsl piti mütləq xüsusi gilli torpaqdan hazırlanan 'dopu' adlanan qablarda bişməlidir.\n\n2. Noxudun Növü: Şəki pitisində istifadə olunan noxud yerli olmalı və ən azı bir gün öncədən soyuq suda isladılmalıdır.\n\n3. Quyruq və Ət Balansı: Pitiyə heç bir bitki yağı əlavə edilməz. Onun bütün ləzzəti və yağı bütöv parça quyruqdan gəlir.\n\n4. Zəfəran İncliyi: Suyu sarı rəngə boyayan kimyəvi rəngləndiricilər deyel, əsl zəfəran dəmidir.\n\n5. 8 Saatlıq Səbr: Piti gur odda deyil, zəif kömür istiliyində tam 8 saat ərzində dəm ala-ala bişirilir.",
+      "author": "Elvin Qasımov"
+    },
+    "en": {
+      "title": "5 Hidden Secrets of Authentic Sheki Piti: Straight from the Masters",
+      "subtitle": "Why not every dish cooked in a pot is real piti? From tail fat to local chickpeas, here is the ultimate culinary guide.",
+      "content": "Coming to Sheki and leaving without tasting 'Piti' is almost a cultural crime. However, the biggest challenge for travelers is identifying the real deal from commercial imitations.\n\n1. The Clay Pot (Dopu): True piti must be slow-cooked in specific handmade clay pots called 'dopu'.\n\n2. Local Chickpeas: The chickpeas used must be locally sourced and soaked in cold water for at least 24 hours.\n\n3. Tail Fat Precision: No vegetable oil is ever added. The rich texture comes entirely from premium lamb tail fat.\n\n4. Saffron Elegance: The golden yellow color of the broth comes naturally from brewed saffron, never from artificial colorants.\n\n5. 8 Hours of Patience: Piti is never rushed. It simmers gently over low coal heat for exactly 8 hours until the meat melts off the bone.",
+      "author": "Elvin Gasimov"
+    }
+  },
+  {
+    "id": "blog_halva_history",
+    "category_id": "gastronomy",
+    "date": "2026-05-10",
+    "read_time_az": "3 dəq oxunma",
+    "read_time_en": "3 min read",
+    "badge_az": "Qastronomiya",
+    "badge_en": "Gastronomy",
+    "image": "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=800",
+    "az": {
+      "title": "Şəki Halvasının Tarixi: Dünyanın Ən Şirin İrsi",
+      "subtitle": "Düyü unundan hazırlanan rəştə sənəti və fındıq ləzzətinin qədim tarixçəsi.",
+      "content": "Şəki halvası sadəcə şirniyyat deyil, nəsillərdən keçən bir mühəndislik sənətidir...",
+      "author": "Elvin Qasımov"
+    },
+    "en": {
+      "title": "History of Sheki Halva: The Sweetest Heritage",
+      "subtitle": "The ancient history of rice flour craft and hazelnut flavor combined.",
+      "content": "Sheki Halva is not just a dessert; it is a structural artwork passed down through generations...",
+      "author": "Elvin Gasimov"
+    }
+  },
+  {
+    "id": "blog_palace_architecture",
+    "category_id": "history",
+    "date": "2026-05-01",
+    "read_time_az": "5 dəq oxunma",
+    "read_time_en": "5 min read",
+    "badge_az": "Tarix & Memarlıq",
+    "badge_en": "History & Architecture",
+    "image": "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800",
+    "az": {
+      "title": "Şəki Xan Sarayının Memarlıq Möcüzəsi",
+      "subtitle": "Niyə bu bina 250 ildir tək bir mismar belə istifadə edilmədən ayaqda qalıb?",
+      "content": "Xan Sarayının pəncərələrindəki şəbəkə sənəti riyazi bir dühanın məhsuludur...",
+      "author": "Aysel Məmmədova"
+    },
+    "en": {
+      "title": "Architectural Miracle of Sheki Khan Palace",
+      "subtitle": "Why has this building stood for 250 years without a single nail?",
+      "content": "The Shebeke art on the windows of the Khan Palace is a manifestation of mathematical genius...",
+      "author": "Aysel Mammadova"
+    }
+  }
+]

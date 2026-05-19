@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Detail — Sheki Digital</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="padding-top: 110px;">
+
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <span class="logo-accent">Sheki</span>Digital
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" data-key="navHome">Ana Səhifə</a>
+            <a href="tours.html" data-key="navTours">Turlar</a>
+            <a href="hotels.html" data-key="navHotels">Otellər</a>
+            <a href="rent-homes.html" data-key="navHomes">Günlük Evlər</a>
+            <a href="restaurants.html" data-key="navRestaurants">Restoranlar</a>
+            <a href="crafts-shop.html" data-key="navShop">Mağaza</a>
+            <a href="entertainment.html" data-key="navEnt">Əyləncə</a>
+            <a href="blog.html" data-key="navBlog">Bloq</a>
+        </nav>
+        <div class="header-right">
+            <div class="language-selector">
+                <button class="lang-btn" onclick="changeLanguage('az')" id="btn-lang-az">AZ</button>
+                <button class="lang-btn" onclick="changeLanguage('en')" id="btn-lang-en">EN</button>
+            </div>
+            <button class="mobile-menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-nav-overlay" id="mobileMenu">
+        <button class="close-mobile-menu" id="menuClose"><i class="fa-solid fa-xmark"></i></button>
+        <nav class="mobile-nav-links">
+            <a href="index.html" data-key="navHome">Ana Səhifə</a>
+            <a href="tours.html" data-key="navTours">Turlar</a>
+            <a href="hotels.html" data-key="navHotels">Otellər</a>
+            <a href="rent-homes.html" data-key="navHomes">Günlük Evlər</a>
+            <a href="restaurants.html" data-key="navRestaurants">Restoranlar</a>
+            <a href="crafts-shop.html" data-key="navShop">Mağaza</a>
+            <a href="entertainment.html" data-key="navEnt">Əyləncə</a>
+            <a href="blog.html" data-key="navBlog">Bloq</a>
+        </nav>
+    </div>
+
+    <div class="showcase-container" style="margin-top: 30px; padding-bottom: 0;">
+        <button onclick="window.location.href='rent-homes.html'" class="btn-card-action" style="background:var(--surface-dark); display: inline-flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-arrow-left-long"></i> <span id="lbl-back">Evlərə Qayıt</span>
+        </button>
+    </div>
+
+    <section class="showcase-container" style="padding-bottom: 20px;">
+        <div class="luxury-gallery-container" id="gallery-mount"></div>
+    </section>
+
+    <div class="showcase-container">
+        <div class="detail-split-layout">
+            
+            <div class="detail-left-content">
+                <div id="badge-target"></div>
+                <h1 id="home-title" style="font-size: 42px; font-weight: 800; margin: 15px 0; letter-spacing: -1px;"></h1>
+                <div class="separator-line"></div>
+                
+                <p id="home-desc" class="rich-text-area"></p>
+                
+                <h3 id="lbl-features" style="font-size: 22px; font-weight: 700; margin-bottom: 20px;">Evin Təqdim Etdiyi Şərait</h3>
+                <div id="features-target" class="amenities-bento-grid" style="margin-bottom: 50px;"></div>
+            </div>
+            
+            <div class="detail-right-sidebar">
+                <div class="sticky-glass-card" style="padding: 30px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+                        <span style="font-size: 13px; font-weight: 700; text-transform:uppercase; color:var(--text-gray);" id="lbl-live-price">Gecəlik Qiymət</span>
+                        <span id="home-price-tag" style="font-size: 22px; font-weight: 800; color:var(--sheki-gold);"></span>
+                    </div>
+                    
+                    <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 5px;" id="lbl-f-title-form">Komissiyasız Rezervasiya</h3>
+                    <p style="font-size: 12px; color:var(--text-gray); line-height: 1.4; margin-bottom: 20px;" id="lbl-f-desc-form">Məlumatları doldurun, mülk sahibinə birbaşa WhatsApp mesajı göndərin.</p>
+                    
+                    <form id="whatsapp-booking-form" style="display:flex; flex-direction:column; gap:12px;">
+                        <div class="input-container" style="margin-top:0; position:relative;">
+                            <i class="fa-solid fa-user" style="position:absolute; left:14px; top:16px; color:var(--text-gray);"></i>
+                            <input type="text" id="guest-name" style="width:100%; padding:14px 14px 14px 40px; background:rgba(0,0,0,0.2); border:1px solid var(--border-glass); border-radius:10px; color:#fff;" required>
+                        </div>
+                        
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                            <input type="date" id="check-in-date" style="width:100%; padding:14px; background:rgba(0,0,0,0.2); border:1px solid var(--border-glass); border-radius:10px; color:#fff;" required>
+                            <input type="date" id="check-out-date" style="width:100%; padding:14px; background:rgba(0,0,0,0.2); border:1px solid var(--border-glass); border-radius:10px; color:#fff;" required>
+                        </div>
+                        
+                        <div class="input-container" style="margin-top:0; position:relative;">
+                            <i class="fa-solid fa-users" style="position:absolute; left:14px; top:16px; color:var(--text-gray);"></i>
+                            <input type="number" id="guest-count" min="1" style="width:100%; padding:14px 14px 14px 40px; background:rgba(0,0,0,0.2); border:1px solid var(--border-glass); border-radius:10px; color:#fff;" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary" style="background:var(--sheki-green); display:flex; align-items:center; justify-content:center; gap:10px; padding:16px;">
+                            <i class="fa-brands fa-whatsapp" style="font-size:18px;"></i> <span id="lbl-submit-btn">WhatsApp İle Rezerv Et</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="global-footer-mount"></div>
+
+    <script src="app.js"></script>
+    <script>
+        let targetLandlordPhone = "";
+        let currentHomeTitle = "";
+
+        const textDict = {
+            az: { back: "Evlərə Qayıt", features: "Evin Təqdim Etdiyi Şərait", livePrice: "Gecəlik Qiymət", fTitle: "Komissiyasız Rezervasiya", fDesc: "Məlumatları doldurun, mülk sahibinə birbaşa WhatsApp mesajı göndərin.", pName: "Adınız və Soyadınız", pCount: "Qonaq sayı", btnSubmit: "WhatsApp ilə Sorğu Göndər" },
+            en: { back: "Back to Houses", features: "House Amenities & Offers", livePrice: "Price per Night", fTitle: "Direct Booking", fDesc: "Fill in the details to send a direct WhatsApp inquiry to the landlord.", pName: "Your Full Name", pCount: "Number of guests", btnSubmit: "Send Request via WhatsApp" }
+        };
+
+        function renderArticles() { buildHomeDetailEngine(); }
+
+        function buildHomeDetailEngine() {
+            const dict = textDict[activeLang];
+            document.getElementById("lbl-back").innerText = dict.back;
+            document.getElementById("lbl-features").innerText = dict.features;
+            document.getElementById("lbl-live-price").innerText = dict.livePrice;
+            document.getElementById("lbl-f-title-form").innerText = dict.fTitle;
+            document.getElementById("lbl-f-desc-form").innerText = dict.fDesc;
+            document.getElementById("guest-name").placeholder = dict.pName;
+            document.getElementById("guest-count").placeholder = dict.pCount;
+            document.getElementById("lbl-submit-btn").innerText = dict.btnSubmit;
+
+            const params = new URLSearchParams(window.location.search);
+            const homeId = params.get("id");
+
+            if(!homeId) { window.location.href = "rent-homes.html"; return; }
+
+            fetch('./db/homes.json')
+                .then(res => res.json())
+                .then(data => {
+                    const home = data.find(h => h.id === homeId);
+                    if(!home) { window.location.href = "rent-homes.html"; return; }
+
+                    const localData = home[activeLang];
+                    targetLandlordPhone = home.landlord_whatsapp;
+                    currentHomeTitle = localData.title;
+
+                    document.title = `${localData.title} — Sheki Digital`;
+                    document.getElementById("home-title").innerText = localData.title;
+                    document.getElementById("home-desc").innerText = localData.desc;
+                    document.getElementById("home-price-tag").innerText = activeLang === "az" ? home.price_az : home.price_en;
+                    document.getElementById("badge-target").innerHTML = `<span class="card-badge" style="position:relative; display:inline-block; margin-bottom:10px;">${activeLang === 'az' ? home.badge_az : home.badge_en}</span>`;
+
+                    document.getElementById("gallery-mount").innerHTML = `
+                        <div class="gallery-slot slot-master"><img src="${home.images[0]}" alt="Cover"></div>
+                        <div class="gallery-slot"><img src="${home.images[1]}" alt="Pic B"></div>
+                        <div class="gallery-slot"><img src="${home.images[2]}" alt="Pic C"></div>
+                        <div class="gallery-slot" style="grid-column: span 2;"><img src="${home.images[3]}" alt="Pic D"></div>
+                    `;
+
+                    // 🤖 GOOGLE ACCOMMODATION (HOUSE) SCHEMA
+                    injectGoogleSchema({
+                        "@context": "https://schema.org",
+                        "@type": "Accommodation",
+                        "name": localData.title,
+                        "description": localData.desc,
+                        "image": home.image,
+                        "offers": {
+                            "@type": "Offer",
+                            "price": home.price_az.replace(/[^0-9]/g, ''),
+                            "priceCurrency": "AZN"
+                        }
+                    });
+
+                    document.getElementById("features-target").innerHTML = localData.features.map(f => `
+                        <div class="amenity-pill"><i class="fa-solid fa-circle-check" style="color:var(--sheki-green)"></i> ${f}</div>
+                    `).join("");
+                });
+        }
+
+        document.getElementById("whatsapp-booking-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("guest-name").value;
+            const checkIn = document.getElementById("check-in-date").value;
+            const checkOut = document.getElementById("check-out-date").value;
+            const guests = document.getElementById("guest-count").value;
+
+            let checkMessage = activeLang === "az" ? 
+                `Salam! Sheki Digital platforması üzərindən eviniz üçün rezervasiya sorğusu göndərirəm:\n\n🏡 *Mülk:* ${currentHomeTitle}\n👤 *Qonaq:* ${name}\n📅 *Giriş:* ${checkIn}\n📅 *Çıxış:* ${checkOut}\n👥 *Qonaq Sayı:* ${guests} nəfər.` :
+                `Hello! I am sending a booking inquiry for your house via Sheki Digital platform:\n\n🏡 *Property:* ${currentHomeTitle}\n👤 *Guest Name:* ${name}\n📅 *Check-In:* ${checkIn}\n📅 *Check-Out:* ${checkOut}\n👥 *Total Guests:* ${guests} person(s).`;
+
+            window.open(`https://wa.me/${targetLandlordPhone}?text=${encodeURIComponent(checkMessage)}`, '_blank');
+        });
+    </script>
+</body>
+</html>

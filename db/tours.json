@@ -1,0 +1,39 @@
+[
+  {
+    "id": "tour_palace",
+    "price_az": "45 AZN",
+    "price_en": "45 AZN",
+    "badge_az": "UNESCO Mirası",
+    "badge_en": "UNESCO Heritage",
+    "duration_az": "3 Saat",
+    "duration_en": "3 Hours",
+    "image": "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800",
+    "images": [
+      "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=600",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600",
+      "https://images.unsplash.com/photo-1544025162-d76694265947?w=600",
+      "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=600"
+    ],
+    "audio_url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+    "az": {
+      "title": "Şəki Xan Sarayı və Qədim Qala Turu",
+      "desc": "Mismar və yapışqan istifadə edilmədən, qoz və çinar ağacından hazırlanan şəbəkə pəncərələri ilə dünya memarlıq incisi olan Şəki Xan Sarayını və onu əhatə edən qədim qala divarlarını peşəkar səsli bələdçi ilə kəşf edin.",
+      "timeline": [
+        {"time": "09:00", "place": "Qala Divarları Önündə Görüş"},
+        {"time": "09:30", "place": "Şəki Xan Sarayı Daxili Ekskursiya"},
+        {"time": "11:00", "place": "Sənətkarlar Emalatxanası Ziyarəti"},
+        {"time": "11:45", "place": "Dairəvi Məbəd və Tarix Muzeyi"}
+      ]
+    },
+    "en": {
+      "title": "Sheki Khan's Palace & Ancient Fortress Tour",
+      "desc": "Discover the Sheki Khan's Palace, a masterpiece of world architecture built without a single nail or glue using walnut and plane wood with vibrant stained glass, along with the ancient fortress walls with a professional audio guide.",
+      "timeline": [
+        {"time": "09:00", "place": "Meeting at the Fortress Gates"},
+        {"time": "09:30", "place": "Guided Walk Inside Khan's Palace"},
+        {"time": "11:00", "place": "Visiting Traditional Artisan Workshops"},
+        {"time": "11:45", "place": "Three-Saints Church & History Museum"}
+      ]
+    }
+  }
+]

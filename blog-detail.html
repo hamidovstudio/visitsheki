@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read Article — Sheki Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="padding-top: 110px;">
+
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='index.html'"><span class="logo-accent">Sheki</span>Digital</div>
+        <nav class="nav-links">
+            <a href="index.html" data-key="navHome">Ana Səhifə</a>
+            <a href="tours.html" data-key="navTours">Turlar</a>
+            <a href="hotels.html" data-key="navHotels">Otellər</a>
+            <a href="rent-homes.html" data-key="navHomes">Günlük Evlər</a>
+            <a href="restaurants.html" data-key="navRestaurants">Restoranlar</a>
+            <a href="crafts-shop.html" data-key="navShop">Mağaza</a>
+            <a href="entertainment.html" data-key="navEnt">Əyləncə</a>
+            <a href="blog.html" class="active" data-key="navBlog">Bloq</a>
+        </nav>
+        <div class="header-right">
+            <div class="language-selector">
+                <button class="lang-btn" onclick="changeLanguage('az')" id="btn-lang-az">AZ</button>
+                <button class="lang-btn" onclick="changeLanguage('en')" id="btn-lang-en">EN</button>
+            </div>
+            <button class="mobile-menu-toggle" id="menuToggle"><i class="fa-solid fa-bars-staggered"></i></button>
+        </div>
+    </header>
+
+    <div class="mobile-nav-overlay" id="mobileMenu">
+        <button class="close-mobile-menu" id="menuClose"><i class="fa-solid fa-xmark"></i></button>
+        <nav class="mobile-nav-links">
+            <a href="index.html" data-key="navHome">Ana Səhifə</a>
+            <a href="tours.html" data-key="navTours">Turlar</a>
+            <a href="hotels.html" data-key="navHotels">Otellər</a>
+            <a href="rent-homes.html" data-key="navHomes">Günlük Evlər</a>
+            <a href="restaurants.html" data-key="navRestaurants">Restoranlar</a>
+            <a href="crafts-shop.html" data-key="navShop">Mağaza</a>
+            <a href="entertainment.html" data-key="navEnt">Əyləncə</a>
+            <a href="blog.html" class="active" data-key="navBlog">Bloq</a>
+        </nav>
+    </div>
+
+    <div class="showcase-container" style="margin-top: 30px; padding-bottom: 0;">
+        <button id="lbl-back" onclick="window.location.href='blog.html'" class="btn-card-action" style="background:var(--surface-dark); display: inline-flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-arrow-left-long"></i> Bloqa Qayıt
+        </button>
+    </div>
+
+    <article class="showcase-container" style="max-width: 900px; margin-top: 40px;">
+        <header style="margin-bottom: 30px;">
+            <span id="blog-badge" class="card-badge" style="position:relative; display:inline-block; margin-bottom:15px;"></span>
+            <h1 id="blog-title" style="font-size: 40px; font-weight: 800; line-height: 1.2; color: #fff; letter-spacing: -1px;"></h1>
+            <p id="blog-subtitle" style="font-size: 18px; color: var(--text-gray); line-height: 1.5; margin-top: 15px; font-weight: 500;"></p>
+            
+            <div style="display:flex; align-items:center; gap:20px; margin-top:25px; border-top:1px solid var(--border-glass); border-bottom:1px solid var(--border-glass); padding:12px 0; font-size:13px; color:var(--text-gray);">
+                <span><i class="fa-solid fa-signature" style="color:var(--sheki-gold)"></i> <b id="blog-author" style="color:#fff;"></b></span>
+                <span><i class="fa-regular fa-calendar"></i> <span id="blog-date"></span></span>
+                <span><i class="fa-regular fa-clock"></i> <span id="blog-readtime"></span></span>
+            </div>
+        </header>
+
+        <div style="width:100%; height:430px; border-radius:var(--radius-luxury); overflow:hidden; border:1px solid var(--border-glass); margin-bottom:40px;">
+            <img src="" id="blog-main-img" style="width:100%; height:100%; object-fit:cover;" alt="Cover">
+        </div>
+
+        <section id="blog-body-text" style="font-size: 17px; color: rgba(255,255,255,0.85); line-height: 1.9; white-space: pre-line; margin-bottom: 80px;"></section>
+
+        <div style="border-top:1px solid var(--border-glass); padding-top:50px; margin-bottom:30px;">
+            <h3 style="font-size:22px; font-weight:800; margin-bottom:25px; color:#fff;" id="lbl-related-title">Oxşar Digər Məqalələr</h3>
+            <div id="related-posts-grid" class="dynamic-grid"></div>
+        </div>
+    </article>
+
+    <div id="global-footer-mount"></div>
+
+    <script src="app.js"></script>
+    <script>
+        let currentPostCategory = "";
+        let currentPostId = "";
+        let cacheBlogData = [];
+
+        function renderArticles() { 
+            loadArticleAndRelated(); 
+        }
+
+        function loadArticleAndRelated() {
+            document.getElementById("lbl-back").innerHTML = activeLang === "az" ? `<i class="fa-solid fa-arrow-left-long"></i> Bloqa Qayıt` : `<i class="fa-solid fa-arrow-left-long"></i> Back to Blog Feed`;
+            document.getElementById("lbl-related-title").innerText = activeLang === "az" ? "Oxşar Digər Məqalələr" : "Related Articles";
+
+            const params = new URLSearchParams(window.location.search);
+            const blogId = params.get("id");
+            if(!blogId) { window.location.href = "blog.html"; return; }
+            currentPostId = blogId;
+
+            fetch('./db/blog.json')
+                .then(res => res.json())
+                .then(data => {
+                    cacheBlogData = data;
+                    const post = data.find(b => b.id === blogId);
+                    if(!post) { window.location.href = "blog.html"; return; }
+
+                    currentPostCategory = post.category_id;
+                    const localData = post[activeLang];
+
+                    document.title = `${localData.title} — Blog`;
+                    document.getElementById("blog-title").innerText = localData.title;
+                    document.getElementById("blog-subtitle").innerText = localData.subtitle;
+                    document.getElementById("blog-author").innerText = localData.author;
+                    document.getElementById("blog-date").innerText = post.date;
+                    document.getElementById("blog-readtime").innerText = activeLang === "az" ? post.read_time_az : post.read_time_en;
+                    document.getElementById("blog-badge").innerText = activeLang === "az" ? post.badge_az : post.badge_en;
+                    document.getElementById("blog-main-img").src = post.image;
+                    
+                    // Sabitlenen doğru içerik basımı
+                    document.getElementById("blog-body-text").innerText = localData.content;
+
+                    // 🤖 GOOGLE ARTICLE SCHEMA ENJEKSİYONU
+                    injectGoogleSchema({
+                        "@context": "https://schema.org",
+                        "@type": "BlogPosting",
+                        "headline": localData.title,
+                        "description": localData.subtitle,
+                        "image": post.image,
+                        "datePublished": post.date,
+                        "author": {
+                            "@type": "Person",
+                            "name": localData.author
+                        }
+                    });
+
+                    renderRelatedPosts();
+                });
+        }
+
+        function renderRelatedPosts() {
+            const relatedGrid = document.getElementById("related-posts-grid");
+            relatedGrid.innerHTML = "";
+
+            const matches = cacheBlogData.filter(p => p.category_id === currentPostCategory && p.id !== currentPostId).slice(0, 2);
+
+            matches.forEach(item => {
+                const card = `
+                    <div class="premium-card">
+                        <div class="card-img-wrapper" style="height:160px;">
+                            <img src="${item.image}" alt="">
+                        </div>
+                        <div class="card-info" style="padding:15px;">
+                            <h4 style="font-size:15px; font-weight:700; line-height:1.35; margin-bottom:12px; height: 40px; overflow: hidden;">${item[activeLang].title}</h4>
+                            <a href="blog-detail.html?id=${item.id}&lang=${activeLang}" class="btn-card-action" style="padding:6px 12px; font-size:12px; display: inline-block;">
+                                ${activeLang === 'az' ? 'Oxu' : 'Read'} <i class="fa-solid fa-angle-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                relatedGrid.insertAdjacentHTML('beforeend', card);
+            });
+        }
+    </script>
+</body>
+</html>
